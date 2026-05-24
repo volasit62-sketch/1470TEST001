@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>CSCA BY: 1470</title>
+
+
+
+<style>
+
+/* ===== GOOGLE FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+/* ===== MATH PAGE ===== */
+
+.math-page{
+  padding:40px;
+}
+
+/* TOP SECTION */
+
+.math-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:40px;
+}
+
+.math-title h1{
+  font-size:48px;
+  color:#1e3a8a;
+}
+
+.math-title p{
+  margin-top:10px;
+  color:#64748b;
+  font-size:20px;
+}
+
+/* BACK BUTTON */
+
+.back-arrow{
+  width:50px;
+  height:50px;
+
+  border-radius:50%;
+  border:none;
+
+  background:white;
+
+  font-size:28px;
+
+  box-shadow:
+    0 5px 15px rgba(0,0,0,0.08);
+
+  cursor:pointer;
+}
+
+/* RIGHT IMAGE */
+
+.math-banner img{
+  width:350px;
+}
+
+/* GRID */
+
+.math-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(240px,1fr));
+
+  gap:25px;
+}
+
+/* BOX */
+
+.math-box{
+  background:white;
+
+  border-radius:24px;
+
+  padding:25px;
+
+  display:flex;
+  align-items:center;
+
+  gap:20px;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  box-shadow:
+    0 5px 20px rgba(0,0,0,0.06);
+}
+
+.math-box:hover{
+  transform:translateY(-6px);
+
+  box-shadow:
+    0 15px 35px rgba(37,99,235,0.15);
+}
+
+.math-box img{
+  width:70px;
+  height:70px;
+}
+
+.math-box h3{
+  font-size:28px;
+  color:#0f172a;
+}
+
+.math-box p{
+  color:#64748b;
+  margin-top:5px;
+}
+.navbar{
+
+  height:80px;
+
+  background:white;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  padding:0 50px;
+
+  box-shadow:
+    0 2px 10px rgba(0,0,0,0.05);
+}
+.nav-center{
+
+  display:flex;
+
+  gap:40px;
+}
+.nav-center a{
+
+  text-decoration:none;
+
+  color:#334155;
+
+  font-weight:500;
+
+  transition:0.3s;
+}
+.nav-center a:hover{
+
+  color:#2563eb;
+} 
+body{
+
+  font-family:'Prompt',sans-serif;
+
+  background:#f5f7ff;
+
+  color:#1e293b;
+
+  min-height:100vh;
+
+  overflow-x:hidden;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+
+/* ===== HEADER ===== */
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:20px 40px;
+
+  background:rgba(255,255,255,0.04);
+
+  border-bottom:1px solid rgba(255,255,255,0.08);
+
+  box-shadow:
+    0 0 20px rgba(0,212,255,0.15);
+}
+
+.logo{
+  font-size:26px;
+  font-weight:700;
+  color:#1e3a8a;
+  line-height:1.2; /* เพิ่มความสูงของบรรทัด */
+}
+
+.logo .by-text{
+  display:block;      /* ทำให้เป็นบล็อกลงบรรทัดใหม่ */
+  font-size:16px;     /* ปรับขนาดตัวอักษรให้เล็กลงกว่าบรรทัดบน */
+  font-weight:500;
+  color:#04449d;
+  margin-top:2px;     /* ระยะห่างระหว่างบรรทัด */
+}
+
+.contact{
+  color:#94a3b8;
+  font-size:13px;
+}
+
+/* ===== PAGE ===== */
+
+/* ===== HOME ===== */
+
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+
+  padding:80px 20px;
+}
+
+/* ===== CARD ===== */
+
+.card{
+  width:320px;
+
+  padding:35px;
+
+  border-radius:25px;
+
+  background:rgba(15,23,42,0.7);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  text-align:center;
+
+  transition:0.35s;
+
+  position:relative;
+
+  overflow:hidden;
+
+  box-shadow:
+    0 0 20px rgba(0,212,255,0.15);
+}
+
+.card::before{
+  content:"";
+
+  position:absolute;
+  inset:-2px;
+
+  background:linear-gradient(
+    45deg,
+    #00d4ff,
+    #00ff99,
+    #3b82f6,
+    #00d4ff
+  );
+
+  z-index:-1;
+
+  filter:blur(20px);
+
+  opacity:0;
+
+  transition:0.4s;
+}
+
+.card:hover::before{
+  opacity:1;
+}
+
+.card:hover{
+  transform:
+    translateY(-10px)
+    scale(1.03);
+
+  box-shadow:
+    0 0 40px rgba(0,212,255,0.4);
+}
+
+.card h3{
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+/* ===== BUTTON ===== */
+
+button{
+
+  border:none;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+
+  box-shadow:
+    0 0 30px rgba(0,212,255,0.7);
+}
+
+/* ===== GRID ===== */
+
+.math-grid
+
+/* ===== MINI CARD ===== */
+
+.mini-card{
+
+  background:white;
+
+  border-radius:20px;
+
+  padding:25px;
+
+  color:#1e293b;
+
+  box-shadow:
+    0 5px 15px rgba(0,0,0,0.05);
+}
+
+.mini-card:hover{
+  transform:
+    translateY(-6px)
+    scale(1.04);
+
+  background:#0f172a;
+
+  box-shadow:
+    0 0 30px rgba(0,212,255,0.4);
+}
+
+/* ===== QUESTION BOX ===== */
+
+#questionList{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:40px;
+}
+
+.question{
+
+  background:white;
+
+  color:#1e293b;
+
+  box-shadow:
+    0 5px 20px rgba(0,0,0,0.08);
+}
+
+.question b{
+  font-size:28px;
+
+  margin:25px 0;
+
+  text-align:center;
+}
+
+/* ===== OPTION ===== */
+
+.option{
+
+  background:#f8fafc;
+
+  color:#1e293b;
+}
+
+.option:hover{
+  transform:translateX(6px);
+
+  background:#00d4ff;
+
+  color:black;
+
+  box-shadow:
+    0 0 20px rgba(0,212,255,0.5);
+}
+
+.option.correct{
+  background:#00ff99;
+  color:black;
+}
+
+.option.wrong{
+  background:#ff4d4d;
+}
+
+/* ===== NAV BUTTONS ===== */
+
+.nav-buttons{
+  width:100%;
+
+  display:flex;
+  justify-content:space-between;
+
+  gap:20px;
+
+  margin-top:30px;
+}
+
+/* ===== QUESTION NAV ===== */
+
+.question-nav{
+  display:flex;
+  flex-wrap:wrap;
+
+  justify-content:center;
+
+  gap:12px;
+
+  margin-top:auto;
+
+  padding-top:30px;
+}
+
+.q-btn{
+  width:45px;
+  height:45px;
+
+  border-radius:50%;
+
+  border:none;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:0.25s;
+
+  background:#0f172a;
+
+  color:white;
+}
+
+.q-btn:hover{
+  transform:scale(1.1);
+}
+
+.q-btn.current{
+  background:#00d4ff;
+  color:black;
+
+  box-shadow:
+    0 0 20px #00d4ff;
+}
+
+.q-btn.answered{
+  background:#00ff99;
+  color:black;
+
+  box-shadow:
+    0 0 20px #00ff99;
+}
+
+.q-btn.unanswered{
+  background:#334155;
+}
+
+/* ===== PROGRESS ===== */
+
+.progress-wrap{
+  width:100%;
+
+  margin:20px 0 30px;
+}
+
+.progress-text{
+  display:flex;
+  justify-content:space-between;
+
+  margin-bottom:10px;
+
+  color:#cbd5e1;
+}
+
+.progress-bar{
+  width:100%;
+  height:18px;
+
+  background:#0f172a;
+
+  border-radius:999px;
+
+  overflow:hidden;
+
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.progress-fill{
+
+  background:#2563eb;
+
+  animation:none;
+}
+
+@keyframes glowMove{
+  0%{
+    background-position:0% 0%;
+  }
+
+  100%{
+    background-position:200% 0%;
+  }
+}
+
+/* ===== BACK BUTTON ===== */
+
+.back{
+  margin:20px;
+
+  background:linear-gradient(
+    90deg,
+    #ff4d4d,
+    #ff0066
+  );
+}
+
+/* ===== SCROLL ===== */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#00d4ff;
+  border-radius:20px;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+  .header{
+    flex-direction:column;
+    gap:10px;
+
+    text-align:center;
+  }
+
+  .container{
+    flex-direction:column;
+  }
+
+  .question{
+    width:95%;
+    min-height:auto;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .question b{
+    font-size:22px;
+  }
+
+}
+.hero{
+
+  display:flex;
+  align-items: flex-start;
+  justify-content:space-between;
+  padding:40px 80px;
+  min-height:400px;
+  background:#eef2ff;
+  border-radius:30px;
+  margin:30px;
+  overflow:hidden;
+}
+
+.hero-left span{
+  color:#2563eb;
+  font-weight:bold;
+  font-size:36px;
+}
+
+.hero-left .red{
+  color:#ef4444;
+}
+.hero-left{
+  width:50%;
+}
+
+.hero-left h1{
+
+  font-size:50px;
+
+  line-height:1.2;
+
+  color:#1e3a8a;
+
+  margin:20px 0;
+}
+.hero-left p {
+  max-width:500px;
+  font-size: 24px; /* เพิ่มจากค่าเดิม เช่น 16px เป็น 24px */
+  line-height: 1.4; /* ปรับให้บรรทัดไม่ชิดกันเกินไป */
+}
+.hero-left span{
+  color:#2563eb;
+  font-weight:bold;
+}
+
+.hero-left .red{
+  color:#ef4444;
+}
+.badge{
+
+  display:inline-block;
+
+  background:#dbeafe;
+
+  color:#2563eb;
+
+  padding:10px 18px;
+
+  border-radius:999px;
+
+  font-size:14px;
+
+  font-weight:bold;
+}
+.hero-right img {
+  width: 600px;
+  border-radius: 20px;
+  object-fit: cover;
+  margin-top: -100px; /* ยกขึ้น 50px ตามต้องการ */
+}
+@keyframes float{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+.subject-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:30px;
+  padding:0 40px 60px;
+  margin-top:-20px;
+  margin-top: -70px; /* ลด margin-top เพื่อขยับขึ้น */
+  position: relative;
+  z-index: 1;
+}
+.subject-card{
+  background:white;
+
+  border-radius:20px;
+
+  padding:25px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:20px;
+
+  min-height:170px;
+
+  transition:0.3s;
+
+  box-shadow:
+    0 5px 20px rgba(0,0,0,0.08);
+}
+.subject-card button{
+
+  background:#2563eb;
+
+  color:white;
+
+  padding:12px 20px;
+
+  border-radius:12px;
+}
+.subject-card:hover{
+  transform:translateY(-6px);
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.12);
+}
+.subject-icon img {
+  width: 150px;   /* ปรับขนาดตามที่ต้องการ */
+  height: 150px;  /* อัตราส่วนเท่ากัน */
+  object-fit: contain;
+}
+.math-icon{
+  background:#dbeafe;
+}
+.chinese-icon{
+  background:#fee2e2;
+}
+.subject-card{
+
+  min-height:220px;
+}
+.subject-content h3{
+
+  color:#1e3a8a;
+
+  margin-bottom:10px;
+}
+
+.subject-content p{
+
+  color:#64748b;
+
+  line-height:1.6;
+}
+.math-card{
+  border-left:6px solid #2563eb;
+}
+
+.chinese-card{
+  border-left:6px solid #ef4444;
+}
+/* ทำให้รูปภาพอยู่ข้างหลังหมวดภาษาจีน */
+.chinese-card {
+  position: relative;
+  z-index: 2; /* ให้หมวดอยู่บน */
+}
+
+.chinese-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('images/chinese-background.png') no-repeat center center;
+  background-size: cover;
+  opacity: 0.2; /* ปรับความเข้มของรูปภาพ */
+  z-index: -1; /* ให้อยู่ข้างหลัง */
+  border-radius: 20px; /* ตาม border-radius ของ card */
+}
+.subject-card button{
+  margin-top:15px;
+
+  border:none;
+
+  padding:12px 18px;
+
+  border-radius:10px;
+
+  color:white;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+.math-card button{
+  background:#2563eb;
+}
+
+.chinese-card button{
+  background:#ef4444;
+}
+@media(max-width:900px){
+
+  .hero{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero-left{
+    width:100%;
+  }
+
+  .subject-grid{
+    grid-template-columns:1fr;
+  }
+
+  .navbar{
+    flex-direction:column;
+    height:auto;
+    padding:20px;
+    gap:15px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HTML เดิม (ไม่แก้เลย) ===== -->
+
+<nav class="navbar">
+
+  <div class="nav-left">
+    <div class="logo">
+      🎓 CSCA Learning Center
+      <span class="by-text">by: 1470 ✉️email: volasit62@gmail.com 📱whatsapp: +8562077436233</span>
+    </div>
+  </div>
+
+  <div class="nav-center">
+
+    <a href="#">หน้าแรก</a>
+    <a href="#">คณิตศาสตร์</a>
+    <a href="#">ภาษาจีน</a>
+    <a href="#">เกี่ยวกับเรา</a>
+
+  </div>
+
+  <div class="nav-right">
+
+    <div class="profile">
+      นักศึกษา ▼
+    </div>
+
+  </div>
+
+</nav>
+
+<section class="hero">
+
+  <!-- LEFT -->
+  <div class="hero-left">
+
+    <div class="badge">
+      ยินดีต้อนรับ 👋
+    </div>
+
+    <h1>
+      CSCA Learning Center
+    </h1>
+
+    <p>
+      แหล่งรวมข้อสอบสำหรับนักศึกษา
+      เตรียมพร้อมก่อนสอบ
+      <span>คณิตศาสตร์</span>
+      และ
+      <span class="red">ภาษาจีน</span>
+    </p>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="hero-right">
+
+    <img src="images/profile.png">
+
+  </div>
+
+</section>
+
+<div id="home">
+
+<section class="subject-grid">
+
+  <!-- MATH -->
+  <div class="subject-card math-card">
+
+    <div class="subject-icon math-icon">
+    <img src="images/math-icon.png" alt="Math Icon">
+  </div>
+
+    <div class="subject-content">
+
+      <h3>คณิตศาสตร์</h3>
+
+      <p>
+        รวมทุกเนื้อหาคณิต
+        สำหรับการสอบเข้า
+      </p>
+
+      <button onclick="location.href='math.html'">
+        เริ่มทำข้อสอบ →
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- CHINESE -->
+  <div class="subject-card chinese-card">
+
+    <div class="subject-icon chinese-icon">
+     <img src="images/chinese-icon.png" alt="Chinese Icon">
+    </div>
+
+    <div class="subject-content">
+
+      <h3>ภาษาจีน</h3>
+
+      <p>
+        คำศัพท์ พินอิน และแปล
+        สำหรับการสอบ
+      </p>
+
+      <button onclick="location.href='chinese.html'">
+        เริ่มทำข้อสอบ →
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+
+</div>
+
+<div id="questionPage" class="page">
+<h2 id="categoryTitle" style="text-align:center;"></h2>
+<div id="questionList"></div>
+</div>
+
+<script>
+
+let currentCategory="";
+let currentIndex=0;
+let score=0;
+let answers = [];
+
+/* ===== navigation เดิม ===== */
+function goMath(){ home.classList.remove("active"); math.classList.add("active"); }
+
+function back(){ math.classList.remove("active"); home.classList.add("active"); }
+function backToMath(){
+
+  questionPage.classList.remove("active");
+
+  // เช็คว่าหมวดปัจจุบันเป็นของจีนไหม
+  if(
+    currentCategory === "คำศัพท์จีน" ||
+    currentCategory === "พินอิน" ||
+    currentCategory === "แปลความหมาย"
+  ){
+    chinese.classList.add("active");
+  }
+  else{
+    math.classList.add("active");
+  }
+}
+
+const data = {
+
+"เซต":[
+{q:"A={1,2,3}, B={1,2} ข้อใดถูกต้อง?",c:["B ⊆ A","A ⊆ B","A ∈ B","B ∈ A"],a:0},
+{q:"เซตว่างคือข้อใด?",c:["{0}","{}","{1}","{ }"],a:1},
+{q:"{1,2} ∪ {2,3} =",c:["{1,2,3}","{2}","{1,3}","{1,2}"],a:0},
+{q:"{1,2} ∩ {2,3} =",c:["{1}","{2}","{3}","{}"],a:1},
+{q:"|{1,2,3}| =",c:["1","2","3","4"],a:2},
+{q:"{1} ⊆ {1,2} ?",c:["จริง","เท็จ","ไม่รู้","ไม่มี"],a:0},
+{q:"Power set ของ {1}?",c:["{{1}}","{1}","{∅,{1}}","∅"],a:2},
+{q:"Complement คือ?",c:["ตรงข้าม","รวม","ตัด","เพิ่ม"],a:0},
+{q:"{1,2,3}-{2} =",c:["{1,3}","{2}","{1,2}","{3}"],a:0},
+{q:"Universal set?",c:["ทั้งหมด","ย่อย","ว่าง","จริง"],a:0}
+],
+
+"อสมการ":[
+{q:"x>3",c:["(3,∞)","(-∞,3)","[3,∞)","(-∞,3]"],a:0},
+{q:"x≤2",c:["(-∞,2]","(2,∞)","[2,∞)","(-∞,2)"],a:0},
+{q:"x²≥0",c:["ทุกค่า","ไม่มี","บวก","ลบ"],a:0},
+{q:"x²-1≥0",c:["(-∞,-1]∪[1,∞)","(-1,1)","[0,∞)","(-∞,1)"],a:0},
+{q:"2x>4",c:["x>2","x<2","x≥2","x≤2"],a:0},
+{q:"-x>2",c:["x<-2","x>2","x≥-2","x≤2"],a:0},
+{q:"x+3≤5",c:["x≤2","x≥2","x<2","x>2"],a:0},
+{q:"|x|<1",c:["(-1,1)","[-1,1]","(-∞,1)","(1,∞)"],a:0},
+{q:"|x|≥2",c:["(-∞,-2]∪[2,∞)","(-2,2)","[0,2]","(2,∞)"],a:0},
+{q:"x²<4",c:["(-2,2)","(-∞,2)","(-2,∞)","[-2,2]"],a:0}
+],
+
+"พิกัด":[
+{q:"Quadrant 1?",c:["(1,1)","(-1,1)","(-1,-1)","(1,-1)"],a:0},
+{q:"Quadrant 2?",c:["(-1,1)","(1,1)","(-1,-1)","(1,-1)"],a:0},
+{q:"Quadrant 3?",c:["(-1,-1)","(1,1)","(-1,1)","(1,-1)"],a:0},
+{q:"Quadrant 4?",c:["(1,-1)","(-1,1)","(-1,-1)","(1,1)"],a:0},
+{q:"จุดกำเนิด?",c:["(0,0)","(1,0)","(0,1)","(1,1)"],a:0},
+{q:"x-axis?",c:["y=0","x=0","y=1","x=1"],a:0},
+{q:"y-axis?",c:["x=0","y=0","x=1","y=1"],a:0},
+{q:"ระยะ (0,0)-(3,4)?",c:["5","4","3","6"],a:0},
+{q:"Midpoint (0,0),(2,2)?",c:["(1,1)","(2,2)","(0,0)","(1,0)"],a:0},
+{q:"(2,3) อยู่ quadrant?",c:["1","2","3","4"],a:0}
+],
+
+"ฟังก์ชัน":[
+{q:"f(x)=x² domain?",c:["R","x>0","x≥0","x<0"],a:0},
+{q:"f(x)=√x domain?",c:["x≥0","x≤0","R","x>0"],a:0},
+{q:"f(2)=?",c:["2","4","6","8"],a:1},
+{q:"ฟังก์ชันคือ?",c:["ค่าเดียว","หลายค่า","ไม่มี","สุ่ม"],a:0},
+{q:"f(x)=2x+1,f(1)?",c:["2","3","4","1"],a:1},
+{q:"f(x)=x+1,f(0)?",c:["0","1","2","-1"],a:1},
+{q:"Range?",c:["ค่าออก","ค่าเข้า","สูตร","ตัวแปร"],a:0},
+{q:"Domain?",c:["ค่าเข้า","ค่าออก","คำตอบ","สูตร"],a:0},
+{q:"f=1/x domain?",c:["x≠0","x=0","R","x>0"],a:0},
+{q:"Linear?",c:["ax+b","x²","√x","1/x"],a:0}
+],
+
+"เส้นตรง":[
+{q:"slope?",c:["ความชัน","ระยะ","จุด","แกน"],a:0},
+{q:"m=2?",c:["ขึ้น","ลง","คงที่","ไม่มี"],a:0},
+{q:"สูตร slope?",c:["(y2-y1)/(x2-x1)","x+y","x-y","xy"],a:0},
+{q:"ขนาน?",c:["m เท่ากัน","ต่าง","ศูนย์","หนึ่ง"],a:0},
+{q:"ตั้งฉาก?",c:["m1*m2=-1","m=0","m=1","m=2"],a:0},
+{q:"ผ่าน(0,0)m=1?",c:["y=x","y=1","x=y+1","y=0"],a:0},
+{q:"y=2x+1 slope?",c:["2","1","0","-1"],a:0},
+{q:"y=x+3 y-intercept?",c:["3","1","0","-3"],a:0},
+{q:"x=2?",c:["ตั้ง","นอน","เอียง","โค้ง"],a:0},
+{q:"y=0?",c:["แกน x","แกน y","เส้น","ไม่มี"],a:0}
+],
+
+"Conic":[
+{q:"circle คือ?",c:["วงกลม","วงรี","พาราโบลา","เส้น"],a:0},
+{q:"x²+y²=r²?",c:["circle","ellipse","line","none"],a:0},
+{q:"parabola?",c:["y=x²","x+y","x²+y²","xy"],a:0},
+{q:"ellipse?",c:["วงรี","วงกลม","เส้น","ไม่มี"],a:0},
+{q:"hyperbola?",c:["x²-y²","x²+y²","x+y","xy"],a:0},
+{q:"center circle?",c:["(0,0)","(1,1)","(2,2)","(3,3)"],a:0},
+{q:"r=3 area?",c:["9π","6π","3π","12π"],a:0},
+{q:"diameter?",c:["2r","r","r²","πr"],a:0},
+{q:"focus parabola?",c:["จุดโฟกัส","ศูนย์","แกน","เส้น"],a:0},
+{q:"directrix?",c:["เส้นกำกับ","จุด","แกน","วง"],a:0}
+],
+
+"ลำดับ":[
+{q:"1,2,3,...?",c:["เลขคณิต","เรขาคณิต","สุ่ม","ไม่มี"],a:0},
+{q:"2,4,8,...?",c:["เรขาคณิต","เลขคณิต","สุ่ม","ไม่มี"],a:0},
+{q:"d=2?",c:["เพิ่ม2","ลด2","คงที่","ไม่มี"],a:0},
+{q:"r=2?",c:["คูณ2","บวก2","ลบ2","หาร2"],a:0},
+{q:"a1=1,d=1,a2?",c:["2","1","3","0"],a:0},
+{q:"a1=2,r=2,a2?",c:["4","2","6","1"],a:0},
+{q:"สูตรเลขคณิต?",c:["a+(n-1)d","ar^n","a+n","ad"],a:0},
+{q:"สูตรเรขาคณิต?",c:["ar^(n-1)","a+n","a+d","an"],a:0},
+{q:"sum?",c:["Sn","an","dn","rn"],a:0},
+{q:"1,3,5,... d?",c:["2","1","3","4"],a:0}
+],
+
+"ตรีโกณ":[
+{q:"sin0°",c:["0","1","-1","1/2"],a:0},
+{q:"cos0°",c:["1","0","-1","1/2"],a:0},
+{q:"tan45°",c:["1","0","-1","2"],a:0},
+{q:"sin90°",c:["1","0","-1","1/2"],a:0},
+{q:"cos90°",c:["0","1","-1","1/2"],a:0},
+{q:"tan0°",c:["0","1","-1","2"],a:0},
+{q:"sin30°",c:["1/2","√3/2","1","0"],a:0},
+{q:"cos60°",c:["1/2","√3/2","1","0"],a:0},
+{q:"tan60°",c:["√3","1","0","-1"],a:0},
+{q:"sin45°",c:["√2/2","1/2","1","0"],a:0}
+],
+
+"Vector":[
+{q:"vector คือ?",c:["ปริมาณมีทิศ","ไม่มีทิศ","จำนวน","ตัวแปร"],a:0},
+{q:"|v|?",c:["ขนาด","ทิศ","มุม","จุด"],a:0},
+{q:"v+w?",c:["บวกเวกเตอร์","ลบ","คูณ","หาร"],a:0},
+{q:"2v?",c:["ยืด","หด","หมุน","ลบ"],a:0},
+{q:"dot product?",c:["สเกลาร์","เวกเตอร์","จำนวน","จุด"],a:0},
+{q:"i,j,k?",c:["unit vector","scalar","matrix","none"],a:0},
+{q:"(1,0)?",c:["i","j","k","0"],a:0},
+{q:"(0,1)?",c:["j","i","k","0"],a:0},
+{q:"parallel?",c:["ทิศเดียว","ต่าง","ตั้งฉาก","สุ่ม"],a:0},
+{q:"perpendicular?",c:["ตั้งฉาก","ขนาน","สุ่ม","ไม่มี"],a:0}
+],
+
+"จำนวนเชิงซ้อน":[
+{q:"i²?",c:["-1","1","0","i"],a:0},
+{q:"(1+i)+(1-i)?",c:["2","0","1","i"],a:0},
+{q:"|1+i|?",c:["√2","1","2","0"],a:0},
+{q:"real part?",c:["ส่วนจริง","จินตภาพ","รวม","ลบ"],a:0},
+{q:"imag part?",c:["ส่วนจินตภาพ","จริง","รวม","ลบ"],a:0},
+{q:"(i)^3?",c:["-i","i","1","-1"],a:0},
+{q:"(i)^4?",c:["1","-1","i","0"],a:0},
+{q:"conjugate?",c:["เปลี่ยนเครื่องหมาย","คูณ","บวก","ลบ"],a:0},
+{q:"z=2+3i real?",c:["2","3","5","1"],a:0},
+{q:"z=2+3i imag?",c:["3","2","5","1"],a:0}
+],
+
+"Probability":[
+{q:"P(event)?",c:["0-1","0-2","1-2","-1-1"],a:0},
+{q:"coin?",c:["1/2","1","0","2"],a:0},
+{q:"die 1?",c:["1/6","1/2","1","0"],a:0},
+{q:"certain?",c:["1","0","1/2","2"],a:0},
+{q:"impossible?",c:["0","1","1/2","2"],a:0},
+{q:"independent?",c:["ไม่เกี่ยว","เกี่ยว","เท่ากัน","สุ่ม"],a:0},
+{q:"P(A∪B)?",c:["รวม","ตัด","ลบ","คูณ"],a:0},
+{q:"P(A∩B)?",c:["ร่วม","รวม","ลบ","หาร"],a:0},
+{q:"sum prob?",c:["1","0","2","-1"],a:0},
+{q:"random?",c:["สุ่ม","แน่นอน","ศูนย์","ลบ"],a:0}
+],
+
+"คำศัพท์จีน":[
+{q:"你好 แปลว่า?",c:["สวัสดี","ลาก่อน","ขอบคุณ","ขอโทษ"],a:0},
+{q:"谢谢 แปลว่า?",c:["ขอบคุณ","สวัสดี","รัก","กิน"],a:0},
+{q:"中国 คือประเทศอะไร?",c:["จีน","ไทย","ญี่ปุ่น","เกาหลี"],a:0},
+{q:"老师 แปลว่า?",c:["ครู","นักเรียน","หมอ","ตำรวจ"],a:0},
+{q:"学生 แปลว่า?",c:["นักเรียน","ครู","เพื่อน","พ่อ"],a:0},
+{q:"妈妈 แปลว่า?",c:["แม่","พ่อ","พี่","น้อง"],a:0},
+{q:"爸爸 แปลว่า?",c:["พ่อ","แม่","ลุง","ป้า"],a:0},
+{q:"猫 แปลว่า?",c:["แมว","หมา","ปลา","นก"],a:0},
+{q:"狗 แปลว่า?",c:["หมา","แมว","ปลา","เสือ"],a:0},
+{q:"水 แปลว่า?",c:["น้ำ","ไฟ","ลม","ดิน"],a:0}
+],
+
+"พินอิน":[
+{q:"ni hao คือ?",c:["你好","谢谢","中国","老师"],a:0},
+{q:"xie xie คือ?",c:["谢谢","你好","学生","中国"],a:0},
+{q:"zhong guo คือ?",c:["中国","日本","韩国","泰国"],a:0},
+{q:"lao shi คือ?",c:["老师","学生","朋友","医生"],a:0},
+{q:"xue sheng คือ?",c:["学生","老师","妈妈","爸爸"],a:0}
+],
+
+"แปลความหมาย":[
+{q:"我爱你 แปลว่า?",c:["ฉันรักคุณ","ฉันหิว","ฉันง่วง","ฉันเรียน"],a:0},
+{q:"你好吗? แปลว่า?",c:["สบายดีไหม","กินข้าวไหม","ไปไหน","ขอบคุณ"],a:0},
+{q:"再见 แปลว่า?",c:["ลาก่อน","สวัสดี","ขอบคุณ","ขอโทษ"],a:0},
+{q:"对不起 แปลว่า?",c:["ขอโทษ","ขอบคุณ","รัก","กิน"],a:0},
+{q:"谢谢你 แปลว่า?",c:["ขอบคุณคุณ","ลาก่อน","รัก","เรียน"],a:0}
+],
+};
+
+function openCategory(cat){
+
+  math.classList.remove("active");
+  chinese.classList.remove("active");
+
+  questionPage.classList.add("active");
+
+  categoryTitle.innerText = cat;
+  currentCategory = cat;
+  currentIndex = 0;
+  score = 0;
+answers = []; // ✅ รีเซ็ตคะแนน
+
+  showQuestion();
+}
+
+
+function showQuestion(){
+
+  const item = data[currentCategory][currentIndex];
+  const savedAnswer = answers[currentIndex];
+
+  // เมนูเลขข้อ
+  let navHTML = `
+    <div class="question-nav">
+  `;
+
+  data[currentCategory].forEach((q,index)=>{
+
+    let cls = "q-btn ";
+
+    if(index === currentIndex){
+      cls += "current";
+    }
+    else if(answers[index] !== undefined){
+      cls += "answered";
+    }
+    else{
+      cls += "unanswered";
+    }
+
+    navHTML += `
+      <button class="${cls}"
+      onclick="goToQuestion(${index})">
+        ${index+1}
+      </button>
+    `;
+  });
+
+  navHTML += `</div>`;
+
+  let html = `
+  <div class="question ${savedAnswer !== undefined ? 'answered' : ''}">
+
+    <div style="margin-bottom:15px;">
+  ข้อ ${currentIndex+1} / ${data[currentCategory].length}
+</div>
+<div class="progress-wrap">
+
+  <div class="progress-text">
+    <span>ความคืบหน้า</span>
+
+    <span>
+      ${
+        Math.round(
+          (
+            answers.filter(a => a !== undefined).length
+            /
+            data[currentCategory].length
+          ) * 100
+        )
+      }%
+    </span>
+  </div>
+
+  <div class="progress-bar">
+
+    <div
+      class="progress-fill"
+
+      style="
+        width:${
+          (
+            answers.filter(a => a !== undefined).length
+            /
+            data[currentCategory].length
+          ) * 100
+        }%;
+      "
+    ></div>
+
+  </div>
+
+</div>
+
+
+
+
+    <b>${item.q}</b>
+
+    ${item.c.map((o,i)=>{
+
+      let cls = "option";
+
+      if(savedAnswer !== undefined){
+
+        if(i === item.a){
+          cls += " correct";
+        }
+
+        if(i === savedAnswer && savedAnswer !== item.a){
+          cls += " wrong";
+        }
+      }
+
+      return `
+      <div class="${cls}"
+      onclick="selectOption(this, ${i}, ${item.a})">
+        ${o}
+      </div>
+      `;
+    }).join("")}
+
+    <div class="nav-buttons">
+      <button class="nextBtn" onclick="prevQuestion()">⬅ ย้อนกลับ</button>
+
+      <button class="nextBtn" onclick="nextQuestion()">➡️ ข้อถัดไป</button>
+    </div>
+
+    <!-- เมนูเลขข้อย้ายลงล่าง -->
+    ${navHTML}
+
+  </div>
+  `;
+
+  questionList.innerHTML = html;
+}
+
+function nextQuestion(){
+
+  // ถ้ายังไม่ใช่ข้อสุดท้าย
+  if(currentIndex < data[currentCategory].length - 1){
+
+    currentIndex++;
+    showQuestion();
+  }
+
+  // ถ้าเป็นข้อสุดท้าย
+  else{
+
+    // เช็คว่าตอบครบหรือยัง
+    const answeredCount =
+      answers.filter(a => a !== undefined).length;
+
+    // ถ้ายังตอบไม่ครบ
+    if(answeredCount < data[currentCategory].length){
+
+      alert("⚠️ กรุณาตอบคำถามให้ครบทุกข้อก่อนจบข้อสอบ");
+
+      return;
+    }
+
+    // ถ้าตอบครบแล้ว
+    questionList.innerHTML = `
+      <div class="question">
+        <h2>🎉 ทำข้อสอบเสร็จแล้ว</h2>
+
+        <p>
+          คะแนน: ${score} /
+          ${data[currentCategory].length}
+        </p>
+
+        <button class="nextBtn"
+        onclick="backToMath()">
+          กลับเมนู
+        </button>
+      </div>
+    `;
+  }
+}
+function prevQuestion(){
+
+  if(currentIndex > 0){
+    currentIndex--;
+    showQuestion();
+  }
+}
+
+function selectOption(el, selected, correct){
+  const parent = el.parentElement;
+
+  if(parent.classList.contains("answered")) return;
+  parent.classList.add("answered");
+
+  parent.querySelectorAll(".option").forEach(opt=>{
+    opt.classList.remove("correct","wrong");
+  });
+
+  answers[currentIndex] = selected;
+
+  if(selected === correct){
+    el.classList.add("correct");
+  }else{
+    el.classList.add("wrong");
+    parent.querySelectorAll(".option")[correct].classList.add("correct");
+  }
+
+  calculateScore();
+}
+function goToQuestion(index){
+  currentIndex = index;
+  showQuestion();
+}
+function calculateScore(){
+  score = 0;
+
+  data[currentCategory].forEach((q, i)=>{
+    if(answers[i] === q.a){
+      score++;
+    }
+  });
+}
+
+</script>
+
+</body>
+</html>

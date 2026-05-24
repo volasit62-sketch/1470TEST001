@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Exam UI</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="exam-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <button class="back-link" onclick="goBack()">
+       ← กลับหน้าหลัก
+    </button>
+
+    <h2 class="sidebar-title">ความคืบหน้า</h2>
+
+    <div class="progress-wrapper">
+
+      <div class="progress-top">
+        <span>ทำข้อสอบ</span>
+        <span id="progressText">0%</span>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+    </div>
+
+    <h2 class="sidebar-title">หมายเลขข้อ</h2>
+
+    <div class="question-grid" id="questionGrid"></div>
+
+    <div class="legend">
+
+      <div class="legend-item">
+        <div class="legend-dot blue"></div>
+        <span>ข้อปัจจุบัน</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-dot green"></div>
+        <span>ตอบแล้ว</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-dot gray"></div>
+        <span>ยังไม่ได้ตอบ</span>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="topbar">
+      <h1 class="exam-title" id="examTitle"></h1>
+      <div class="timer" id="timer">30:00</div>
+    </div>
+
+    <div class="exam-card" id="examCard">
+
+      <div class="question-head">
+        <div class="question-tag" id="questionTag">
+          ข้อ 1 จาก 5
+        </div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="bottom-actions">
+
+        <button class="action-btn outline" onclick="prevQuestion()">
+          ย้อนกลับ
+        </button>
+
+        <button class="action-btn primary" onclick="nextQuestion()">
+          ข้อต่อไป
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+<!-- POPUP -->
+
+<div class="popup-overlay" id="popupOverlay">
+
+  <div class="popup-box">
+
+    <div class="popup-icon">
+      ⚠️
+    </div>
+
+    <h2 id="popupTitle">
+      แจ้งเตือน
+    </h2>
+
+    <p id="popupMessage">
+      คุณยังทำข้อสอบไม่ครบ
+    </p>
+
+    <button
+      class="popup-btn"
+      onclick="closePopup()"
+    >
+      เข้าใจแล้ว
+    </button>
+
+  </div>
+</div>>
+<!-- SUBMIT POPUP -->
+
+<div
+  class="popup-overlay"
+  id="submitPopup"
+>
+
+  <div class="popup-box">
+
+    <div class="popup-icon">
+      🎯
+    </div>
+
+    <h2>
+      ส่งข้อสอบ
+    </h2>
+
+    <p>
+      คุณแน่ใจหรือไม่ว่าต้องการส่งข้อสอบ
+    </p>
+
+    <div class="popup-actions">
+
+      <button
+        class="popup-cancel"
+        onclick="closeSubmitPopup()"
+      >
+        ยกเลิก
+      </button>
+
+      <button
+        class="popup-submit"
+        onclick="submitExam()"
+      >
+        ส่งข้อสอบ
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+</div>
+<!-- JS -->
+<script type="module" src="exam.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Review Answers</title>
+
+  <link rel="stylesheet" href="review.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+
+  <!-- =========================
+       TOP NAVBAR
+  ========================== -->
+
+  <header class="navbar">
+
+    <div class="logo-section">
+
+      <div class="logo-box">
+        🎓
+      </div>
+
+      <div>
+        <div class="logo-title">
+          CSCA Learning Center
+        </div>
+
+        <div class="logo-sub">
+          BY: 1470
+        </div>
+      </div>
+
+    </div>
+
+    <nav class="nav-menu">
+
+      <a href="index.html" class="active">
+       หน้าแรก
+      </a>
+
+      <a href="math.html">
+        คณิตศาสตร์
+      </a>
+
+      <a href="chinese.html">
+       ภาษาจีน
+      </a>
+    </nav>
+
+  <a href="about.html">
+    เกี่ยวกับเรา
+  </a>
+
+</nav>
+
+    <div class="profile-section">
+
+      <div class="avatar"></div>
+
+      <span>นักศึกษา</span>
+
+    </div>
+
+  </header>
+
+  <!-- =========================
+       PAGE
+  ========================== -->
+
+  <div class="review-page">
+
+    <div class="review-layout">
+
+      <!-- =========================
+           SIDEBAR
+      ========================== -->
+
+      <aside class="sidebar">
+
+        <button class="back-btn" onclick="goBack()">
+          ← ย้อนกลับไปหน้าผลสอบ
+        </button>
+
+        <!-- SCORE CARD -->
+
+        <div class="summary-card">
+
+          <h3 class="summary-title">
+            สรุปผลการทำข้อสอบ
+          </h3>
+
+          <div class="score">
+            8 <span>/ 10</span>
+          </div>
+
+          <div class="percent">
+            คะแนนเฉลี่ย 80%
+          </div>
+
+          <div class="stat-list">
+
+            <div class="stat-item">
+
+              <div class="stat-left">
+                ✅ ถูกต้อง
+              </div>
+
+              <strong>8 ข้อ</strong>
+
+            </div>
+
+            <div class="stat-item">
+
+              <div class="stat-left">
+                ❌ ผิด
+              </div>
+
+              <strong>2 ข้อ</strong>
+
+            </div>
+
+            <div class="stat-item">
+
+              <div class="stat-left">
+                ⚪ ไม่ตอบ
+              </div>
+
+              <strong>0 ข้อ</strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- FILTER CARD -->
+
+        <div class="filter-card">
+
+          <h3 class="summary-title">
+            เลือกดูเฉพาะ
+          </h3>
+
+          <div class="filter-btn active" data-filter="all">
+             <p>ทั้งหมด</p>
+             <span id="allCount">0</span>
+          </div>
+
+          <div class="filter-btn" data-filter="correct">
+             <p>เฉพาะข้อที่ถูก</p>
+             <span id="correctCount">0</span>
+          </div>
+
+          <div class="filter-btn" data-filter="wrong">
+             <p>เฉพาะข้อที่ผิด</p>
+             <span id="wrongCount">0</span>
+          </div>
+
+          <div class="filter-btn" data-filter="unanswered">
+             <p>เฉพาะข้อที่ไม่ตอบ</p>
+             <span id="unansweredCount">0</span>
+          </div>
+
+        </div>
+
+      </aside>
+
+      <!-- =========================
+           MAIN CONTENT
+      ========================== -->
+
+      <main class="content">
+
+        <div class="page-header">
+
+          <div>
+
+            <h1 class="page-title">
+              เฉลยข้อสอบ
+            </h1>
+
+            <div class="page-subtitle">
+              หมวดคณิตศาสตร์ > เซต
+            </div>
+
+          </div>
+
+          <div class="header-actions">
+
+            <button class="action-btn">
+              ดาวน์โหลดเฉลย
+            </button>
+
+            <button class="action-btn">
+              เรียงตามข้อ
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- QUESTIONS -->
+
+        <div id="reviewContainer"></div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="review.js"></script>
+
+</body>
+</html>
